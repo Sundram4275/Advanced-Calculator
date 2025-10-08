@@ -1,0 +1,162 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Calculator {
+
+    private static final Scanner scanner = new Scanner(System.in);
+
+    // --- Calculator Methods (Overloaded) ---
+
+    public static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static double add(double a, double b) {
+        return a + b;
+    }
+
+
+    public static int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static int subtract(int a, int b) {
+        return a - b;
+    }
+
+    public static double multiply(double a, double b) {
+        return a * b;
+    }
+
+    public static int divide(int a, int b) throws ArithmeticException {
+        if (b == 0) {
+            throw new ArithmeticException("Division by zero is not allowed.");
+        }
+        return a / b;
+    }
+
+    // --- User Interface Methods ---
+
+    public static void performAddition() {
+        System.out.println("\n--- Add Numbers ---");
+        try {
+            System.out.println("Do you want to add 2 or 3 numbers? Enter '2' or '3':");
+            int count = scanner.nextInt();
+
+            if (count == 2) {
+                System.out.print("Enter first number (integer): ");
+                int num1 = scanner.nextInt();
+                System.out.print("Enter second number (integer): ");
+                int num2 = scanner.nextInt();
+                int result = add(num1, num2);
+                System.out.println("Result: " + result);
+            } else if (count == 3) {
+                System.out.print("Enter first number (integer): ");
+                int num1 = scanner.nextInt();
+                System.out.print("Enter second number (integer): ");
+                int num2 = scanner.nextInt();
+                System.out.print("Enter third number (integer): ");
+                int num3 = scanner.nextInt();
+                int result = add(num1, num2, num3);
+                System.out.println("Result: " + result);
+            } else {
+                System.out.println("Invalid choice. Please enter '2' or '3'.");
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter integers.");
+            scanner.next(); // Clear the invalid input from the scanner
+        }
+    }
+
+    public static void performSubtraction() {
+        System.out.println("\n--- Subtract Numbers ---");
+        try {
+            System.out.print("Enter first number (integer): ");
+            int num1 = scanner.nextInt();
+            System.out.print("Enter second number (integer): ");
+            int num2 = scanner.nextInt();
+            int result = subtract(num1, num2);
+            System.out.println("Result: " + result);
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter integers.");
+            scanner.next();
+        }
+    }
+
+    public static void performMultiplication() {
+        System.out.println("\n--- Multiply Numbers ---");
+        try {
+            System.out.print("Enter first number (double): ");
+            double num1 = scanner.nextDouble();
+            System.out.print("Enter second number (double): ");
+            double num2 = scanner.nextDouble();
+            double result = multiply(num1, num2);
+            System.out.println("Result: " + result);
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter doubles.");
+            scanner.next();
+        }
+    }
+
+    public static void performDivision() {
+        System.out.println("\n--- Divide Numbers ---");
+        try {
+            System.out.print("Enter dividend (integer): ");
+            int num1 = scanner.nextInt();
+            System.out.print("Enter divisor (integer): ");
+            int num2 = scanner.nextInt();
+            int result = divide(num1, num2);
+            System.out.println("Result: " + result);
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Please enter integers.");
+            scanner.next();
+        } catch (ArithmeticException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public static void mainMenu() {
+        int choice;
+        do {
+            System.out.println("\nWelcome to the Calculator Application! 🧮");
+            System.out.println("1. Add Numbers");
+            System.out.println("2. Subtract Numbers");
+            System.out.println("3. Multiply Numbers");
+            System.out.println("4. Divide Numbers");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            try {
+                choice = scanner.nextInt();
+                switch (choice) {
+                    case 1:
+                        performAddition();
+                        break;
+                    case 2:
+                        performSubtraction();
+                        break;
+                    case 3:
+                        performMultiplication();
+                        break;
+                    case 4:
+                        performDivision();
+                        break;
+                    case 5:
+                        System.out.println("Exiting application. Goodbye! 👋");
+                        break;
+                    default:
+                        System.out.println("Invalid choice. Please enter a number between 1 and 5.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.next(); // Clear the invalid input
+                choice = 0; // Reset choice to continue the loop
+            }
+        } while (choice != 5);
+        scanner.close();
+    }
+
+    public static void main(String[] args) {
+        mainMenu();
+    }
+}
